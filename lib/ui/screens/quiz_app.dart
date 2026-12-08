@@ -6,8 +6,12 @@ import 'welcome/welcome_screen.dart';
 import 'result/result_screen.dart';
 import 'questions/question_screen.dart';
 
+import '../../service/quiz_service.dart';
+
 
 enum Screen {welcome, question, result}
+
+QuizService quizService = QuizService();
 
 class QuizApp extends StatefulWidget {
   final QuizService quizService;
@@ -20,16 +24,25 @@ class QuizApp extends StatefulWidget {
 
 class _QuizAppState extends State<QuizApp> {
   Screen currentScreen = Screen.welcome;
+
+
+
   void onStartPressed() {
     // todo: Navigate to the question screen
+    print(widget.quizService.quiz.questions[0].possibleAnswers);    
+    setState(() {
+      currentScreen = Screen.question;
+    });
   }
 
     void onAnswerSelected(String answer) {
     // todo: Navigate to the next question
+    
   }
 
     void onReStartPressed() {
     // todo: Navigate to the welcome screen
+    currentScreen = Screen.welcome;
   }
 
   @override
