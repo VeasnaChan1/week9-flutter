@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import '../../../model/question.dart';
  
 class QuestionScreen extends StatelessWidget {
-  const QuestionScreen({super.key, required this.onAnswerSelected});
+  const QuestionScreen({super.key, required this.onAnswerSelected, required this.question});
 
   final ValueChanged<String> onAnswerSelected;
+
+  // pass a question object pass from the parent
+  final Question question;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +19,7 @@ class QuestionScreen extends StatelessWidget {
           // Question title
           Align(
             child: Text(
-              "Fake Question",
+              question.title,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 25, color: Colors.white),
             ),
@@ -23,9 +27,13 @@ class QuestionScreen extends StatelessWidget {
           const SizedBox(height: 30),
 
           // THIS NEEDS TO BE CHANGED WITH THE REAL ANSWERS
-          QuestionButton("Fake Answer 1", onTap: () => onAnswerSelected("Fake Answer 1")),
-          QuestionButton("Fake Answer 2", onTap: () => onAnswerSelected("Fake Answer 2")),
-          QuestionButton("Fake Answer 3", onTap: () => onAnswerSelected("Fake Answer 3")  ),
+          // QuestionButton("Fake Answer 1", onTap: () => onAnswerSelected("Fake Answer 1")),
+          // QuestionButton("Fake Answer 2", onTap: () => onAnswerSelected("Fake Answer 2")),
+          // QuestionButton("Fake Answer 3", onTap: () => onAnswerSelected("Fake Answer 3")  ),
+          // turn the list of possible answer into an array of QuestionButton widget
+          ...question.possibleAnswers.map((answer){
+            return QuestionButton(answer.text, onTap: ()=>onAnswerSelected(answer.id));
+          })
         ],
       ),
     );

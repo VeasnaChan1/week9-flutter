@@ -6,8 +6,6 @@ import 'welcome/welcome_screen.dart';
 import 'result/result_screen.dart';
 import 'questions/question_screen.dart';
 
-import '../../service/quiz_service.dart';
-
 
 enum Screen {welcome, question, result}
 
@@ -69,7 +67,7 @@ class _QuizAppState extends State<QuizApp> {
       case Screen.welcome:
         return WelcomeScreen(title: widget.quizService.quiz.title, onStartPresssed: onStartPressed,);
       case Screen.question:
-        return QuestionScreen(onAnswerSelected: onAnswerSelected);
+        return QuestionScreen(onAnswerSelected: onAnswerSelected, question: widget.quizService.quiz.questions[0],);
       case Screen.result: 
         return ResultScreen(onReStartPressed: onReStartPressed);
     }
