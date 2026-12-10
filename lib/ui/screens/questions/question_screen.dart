@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+
 import '../../../model/question.dart';
- 
+
 class QuestionScreen extends StatelessWidget {
-  const QuestionScreen({super.key, required this.onAnswerSelected, required this.question});
+  const QuestionScreen({
+    super.key,
+    required this.onAnswerSelected,
+    required this.question,
+  });
 
   final ValueChanged<String> onAnswerSelected;
 
@@ -31,9 +36,12 @@ class QuestionScreen extends StatelessWidget {
           // QuestionButton("Fake Answer 2", onTap: () => onAnswerSelected("Fake Answer 2")),
           // QuestionButton("Fake Answer 3", onTap: () => onAnswerSelected("Fake Answer 3")  ),
           // turn the list of possible answer into an array of QuestionButton widget
-          ...question.possibleAnswers.map((answer){
-            return QuestionButton(answer.text, onTap: ()=>onAnswerSelected(answer.id));
-          })
+          ...question.possibleAnswers.map((answer) {
+            return QuestionButton(
+              answer.text,
+              onTap: () => onAnswerSelected(answer.id),
+            );
+          }),
         ],
       ),
     );

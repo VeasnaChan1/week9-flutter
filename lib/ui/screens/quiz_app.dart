@@ -6,8 +6,7 @@ import 'welcome/welcome_screen.dart';
 import 'result/result_screen.dart';
 import 'questions/question_screen.dart';
 
-
-enum Screen {welcome, question, result}
+enum Screen { welcome, question, result }
 
 QuizService quizService = QuizService([]);
 
@@ -22,8 +21,8 @@ class QuizApp extends StatefulWidget {
 
 class _QuizAppState extends State<QuizApp> {
   Screen currentScreen = Screen.welcome;
-  // store index of the questions 
-  int currentQuestionIndex=0;
+  // store index of the questions
+  int currentQuestionIndex = 0;
 
   void onStartPressed() {
     // todo: Navigate to the question screen
@@ -32,7 +31,7 @@ class _QuizAppState extends State<QuizApp> {
     });
   }
 
-    void onAnswerSelected(String choiceId) {
+  void onAnswerSelected(String choiceId) {
     // todo: Navigate to the next question
     final questions = widget.quizService.quiz.questions;
     final currentQuestion = questions[currentQuestionIndex];
@@ -40,22 +39,21 @@ class _QuizAppState extends State<QuizApp> {
     widget.quizService.setPlayerAnswer(currentQuestion.id, choiceId);
 
     setState(() {
-      if(currentQuestionIndex+1< questions.length){
+      if (currentQuestionIndex + 1 < questions.length) {
         currentQuestionIndex++;
-      }
-      else{
+      } else {
         currentScreen = Screen.result;
       }
-    });  
+    });
   }
 
-    void onReStartPressed() {
+  void onReStartPressed() {
     // todo: Navigate to the welcome screen
     // clear all player choice in the service
     widget.quizService.playerchoice.clear();
     //reset the current index and screen
     setState(() {
-      currentQuestionIndex =0;
+      currentQuestionIndex = 0;
       currentScreen = Screen.welcome;
     });
   }
@@ -72,8 +70,6 @@ class _QuizAppState extends State<QuizApp> {
           //   onStartPresssed: onStartPressed,
           // ),
           child: _buildWidgetbasedOnScreen(currentScreen),
-
-          
         ),
       ),
     );
@@ -82,11 +78,21 @@ class _QuizAppState extends State<QuizApp> {
   Widget? _buildWidgetbasedOnScreen(Screen currentScreen) {
     switch (currentScreen) {
       case Screen.welcome:
-        return WelcomeScreen(title: widget.quizService.quiz.title, onStartPresssed: onStartPressed,);
+        return WelcomeScreen(
+          title: widget.quizService.quiz.title,
+          onStartPresssed: onStartPressed,
+        );
       case Screen.question:
-        return QuestionScreen(onAnswerSelected: onAnswerSelected, question: widget.quizService.quiz.questions[currentQuestionIndex],);
-      case Screen.result: 
-        return ResultScreen(onReStartPressed: onReStartPressed, score: widget.quizService.calculateScore(), total: widget.quizService.quiz.questions.length,);
+        return QuestionScreen(
+          onAnswerSelected: onAnswerSelected,
+          question: widget.quizService.quiz.questions[currentQuestionIndex],
+        );
+      case Screen.result:
+        return ResultScreen(
+          onReStartPressed: onReStartPressed,
+          score: widget.quizService.calculateScore(),
+          total: widget.quizService.quiz.questions.length,
+        );
     }
   }
 }

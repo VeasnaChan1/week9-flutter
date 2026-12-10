@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import '../../widgets/app_button.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key, required this.title, required this.onStartPresssed});
+  const WelcomeScreen({
+    super.key,
+    required this.title,
+    required this.onStartPresssed,
+  });
 
   final String title;
   final VoidCallback onStartPresssed;
@@ -25,7 +29,11 @@ class WelcomeScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 30),
-        AppButton("Start Quiz", onTap: onStartPresssed, icon: Icons.arrow_right_alt),
+        AppButton(
+          "Start Quiz",
+          onTap: onStartPresssed,
+          icon: Icons.arrow_right_alt,
+        ),
       ],
     );
   }
