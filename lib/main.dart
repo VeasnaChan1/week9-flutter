@@ -4,7 +4,7 @@ import 'ui/screens/quiz_app.dart';
 
 void main() {
  // 1- Create the service
- QuizService quizService = QuizService();
+ QuizService quizService = QuizService([]);
   
 
   // q2 we pass the service to the ui via it's constructor

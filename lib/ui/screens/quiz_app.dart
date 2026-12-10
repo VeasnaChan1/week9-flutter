@@ -9,7 +9,7 @@ import 'questions/question_screen.dart';
 
 enum Screen {welcome, question, result}
 
-QuizService quizService = QuizService();
+QuizService quizService = QuizService([]);
 
 class QuizApp extends StatefulWidget {
   final QuizService quizService;
@@ -22,25 +22,42 @@ class QuizApp extends StatefulWidget {
 
 class _QuizAppState extends State<QuizApp> {
   Screen currentScreen = Screen.welcome;
-
-
+  // store index of the questions 
+  int currentQuestionIndex=0;
 
   void onStartPressed() {
     // todo: Navigate to the question screen
-    print(widget.quizService.quiz.questions[0].possibleAnswers);    
     setState(() {
       currentScreen = Screen.question;
     });
   }
 
-    void onAnswerSelected(String answer) {
+    void onAnswerSelected(String choiceId) {
     // todo: Navigate to the next question
-    
+    final questions = widget.quizService.quiz.questions;
+    final currentQuestion = questions[currentQuestionIndex];
+
+    widget.quizService.setPlayerAnswer(currentQuestion.id, choiceId);
+
+    setState(() {
+      if(currentQuestionIndex+1< questions.length){
+        currentQuestionIndex++;
+      }
+      else{
+        currentScreen = Screen.result;
+      }
+    });  
   }
 
     void onReStartPressed() {
     // todo: Navigate to the welcome screen
-    currentScreen = Screen.welcome;
+    // clear all player choice in the service
+    widget.quizService.playerchoice.clear();
+    //reset the current index and screen
+    setState(() {
+      currentQuestionIndex =0;
+      currentScreen = Screen.welcome;
+    });
   }
 
   @override
@@ -67,9 +84,9 @@ class _QuizAppState extends State<QuizApp> {
       case Screen.welcome:
         return WelcomeScreen(title: widget.quizService.quiz.title, onStartPresssed: onStartPressed,);
       case Screen.question:
-        return QuestionScreen(onAnswerSelected: onAnswerSelected, question: widget.quizService.quiz.questions[0],);
+        return QuestionScreen(onAnswerSelected: onAnswerSelected, question: widget.quizService.quiz.questions[currentQuestionIndex],);
       case Screen.result: 
-        return ResultScreen(onReStartPressed: onReStartPressed);
+        return ResultScreen(onReStartPressed: onReStartPressed, score: widget.quizService.calculateScore(), total: widget.quizService.quiz.questions.length,);
     }
   }
 }
